@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trabalho Prático - Web Design | IFSP Salto</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-body: #f0f4f8;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --card-bg: #ffffff;
+            --lava-primary: #ea580c;
+            --lava-gradient: linear-gradient(135deg, #f97316, #dc2626);
+            --filmes-primary: #2563eb;
+            --filmes-gradient: linear-gradient(135deg, #1e293b, #334155);
+            --cv-primary: #059669;
+            --cv-gradient: linear-gradient(135deg, #10b981, #047857);
+            --radius: 14px;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 24px 16px;
+        }
+
+        .page-content {
+            display: none;
+            animation: fadeIn 0.35s ease-out;
+        }
+
+        .page-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- MENU INICIAL --- */
+        .menu-inicial {
+            text-align: center;
+            padding: 40px 20px;
+            background: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            margin-top: 20px;
+        }
+
+        .badge-ifsp {
+            display: inline-block;
+            background: #e2e8f0;
+            color: #334155;
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 999px;
+            margin-bottom: 16px;
+            letter-spacing: 0.5px;
+        }
+
+        .menu-inicial h1 {
+            color: var(--text-main);
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 10px;
+        }
+
+        .menu-inicial p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        .menu-container {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            max-width: 420px;
+            margin: 32px auto 0 auto;
+        }
+
+        .btn-menu {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            padding: 18px 24px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+        }
+
+        .btn-menu:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+            filter: brightness(1.05);
+        }
+
+        .btn-menu:active {
+            transform: translateY(0);
+        }
+
+        .btn-lava { background: var(--lava-gradient); }
+        .btn-blue { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+        .btn-cv   { background: var(--cv-gradient); }
+
+        /* --- BARRAS DE NAVEGAÇÃO SUPERIOR --- */
+        .nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 20px;
+            border-radius: var(--radius);
+            margin-bottom: 20px;
+            color: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .nav-lava   { background: var(--lava-gradient); }
+        .nav-filmes { background: var(--filmes-gradient); }
+        .nav-cv     { background: var(--cv-gradient); }
+
+        .nav-bar h2 {
+            font-size: clamp(1.15rem, 3vw, 1.4rem);
+            font-weight: 700;
+        }
+
+        .btn-voltar {
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--text-main);
+            border: none;
+            padding: 10px 16px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.2s, transform 0.15s;
+        }
+
+        .btn-voltar:hover {
+            background: #ffffff;
+            transform: scale(1.03);
+        }
+
+        /* --- CORPO DOS CARDS --- */
+        .card-body {
+            background: var(--card-bg);
+            padding: 28px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .card-body h3 {
+            font-size: 1.2rem;
+            color: var(--text-main);
+            margin: 20px 0 12px 0;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #f1f5f9;
+        }
+
+        .card-body h3:first-child {
+            margin-top: 0;
+        }
+
+        /* --- CASA 1: REGRAS DO JOGO --- */
+        .alerta-lava {
+            background: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 14px 16px;
+            border-radius: 8px;
+            font-weight: 500;
+            color: #9a3412;
+            margin-bottom: 20px;
+        }
+
+        .regras-lista {
+            list-style: none;
+            counter-reset: regra-counter;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .regras-lista li {
+            counter-increment: regra-counter;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            background: #f8fafc;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 1rem;
+        }
+
+        .regras-lista li::before {
+            content: counter(regra-counter);
+            background: var(--lava-primary);
+            color: white;
+            font-weight: 700;
+            min-width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            margin-top: 2px;
+        }
+
+        /* --- CASA 2: FILMES E SÉRIES --- */
+        .filmes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+            margin-top: 12px;
+        }
+
+        .filme-card {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 14px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .filme-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+        }
+
+        .capa-filme {
+            width: 78px;
+            height: 112px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+            flex-shrink: 0;
+            background-color: #e2e8f0;
+        }
+
+        .filme-info {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .filme-info h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.25;
+        }
+
+        .filme-meta {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .tag-cor {
+            display: inline-block;
+            align-self: flex-start;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            background: #f1f5f9;
+            color: #334155;
+            border: 1px solid #e2e8f0;
+            margin-top: 4px;
+        }
+
+        /* --- CASA 3: CURRÍCULO --- */
+        .cv-header {
+            margin-bottom: 16px;
+        }
+
+        .cv-header h2 {
+            font-size: 1.75rem;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+
+        .contact-box {
+            background-color: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            padding: 16px 20px;
+            border-radius: 10px;
+            margin: 18px 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 10px;
+        }
+
+        .contact-box p {
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            list-style: none;
+            margin-top: 10px;
+        }
+
+        .skills-list li {
+            background: #ecfdf5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* --- RESPONSIVIDADE MOBILE --- */
+        @media (max-width: 650px) {
+            .container {
+                padding: 12px;
+            }
+
+            .menu-inicial {
+                padding: 32px 16px;
+                margin-top: 8px;
+            }
+
+            .card-body {
+                padding: 20px 16px;
+            }
+
+            .nav-bar {
+                padding: 14px 16px;
+            }
+
+            .btn-voltar {
+                padding: 8px 12px;
+                font-size: 0.85rem;
+            }
+
+            .filmes-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- =================================================== -->
+    <!-- MENU INICIAL                                        -->
+    <!-- =================================================== -->
+    <div id="inicio" class="page-content active">
+        <div class="menu-inicial">
+            <span class="badge-ifsp">IFSP - Campus Salto</span>
+            <h1>Comunicação e WEB Design</h1>
+            <p>Selecione um dos módulos abaixo para acessar sua respectiva seção:</p>
+
+            <div class="menu-container">
+                <button class="btn-menu btn-lava" onclick="navegarPara('aba-lava')">
+                    <span>🌋</span> Abrir Jogo: Chão é Lava
+                </button>
+                <button class="btn-menu btn-blue" onclick="navegarPara('aba-filmes')">
+                    <span>🎬</span> Abrir Filmes &amp; Séries
+                </button>
+                <button class="btn-menu btn-cv" onclick="navegarPara('aba-curriculo')">
+                    <span>📄</span> Abrir Currículo
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================== -->
+    <!-- CASA 1: O CHÃO É LAVA                               -->
+    <!-- =================================================== -->
+    <div id="aba-lava" class="page-content">
+        <div class="nav-bar nav-lava">
+            <h2>🌋 O Chão é Lava!</h2>
+            <button class="btn-voltar" onclick="navegarPara('inicio')">⬅ Voltar</button>
+        </div>
+
+        <div class="card-body">
+            <div class="alerta-lava">
+                O chão está em chamas! Use os móveis, almofadas e sua agilidade para escapar! 🏃‍♂️💨
+            </div>
+            <h3>Regras Principais</h3>
+            <ol class="regras-lista">
+                <li>Quando alguém gritar <strong>"O Chão é Lava!"</strong>, você tem 3 segundos para sair do chão.</li>
+                <li>É proibido pisar ou tocar em qualquer parte do carpete ou piso.</li>
+                <li>Use objetos seguros (almofadas, sofás, cadeiras) como pontes ou ilhas para se equilibrar.</li>
+                <li>Mantenha o equilíbrio! A regra de ouro é não cair na lava.</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- =================================================== -->
+    <!-- CASA 2: LISTA DE FILMES E SÉRIES                    -->
+    <!-- =================================================== -->
+    <div id="aba-filmes" class="page-content">
+        <div class="nav-bar nav-filmes">
+            <h2>🎬 Filmes &amp; Séries</h2>
+            <button class="btn-voltar" onclick="navegarPara('inicio')">⬅ Voltar</button>
+        </div>
+
+        <div class="card-body">
+            <h3>Lista de Filmes e Séries</h3>
+            <div class="filmes-grid">
+                <div class="filme-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPshHUtE1rTEn4vcrFboJMiaeq_br6Yy4O9Jj7PbXV4m5b_HpRquQPEYM&s=10" 
+                         alt="Capa Maze Runner" 
+                         class="capa-filme"
+                         onerror="this.src='https://placehold.co/156x224/1e293b/ffffff?text=Maze+Runner'">
+                    <div class="filme-info">
+                        <h4>Maze Runner</h4>
+                        <span class="filme-meta">Filme • 2014</span>
+                        <span class="tag-cor">Monocromática</span>
+                    </div>
+                </div>
+
+                <div class="filme-card">
+                    <img src="https://m.media-amazon.com/images/M/MV5BMjA4NDg3NzYxMF5BMl5BanBnXkFtZTcwNTgyNzkyNw@@._V1_FMjpg_UX1000_.jpg" 
+                         alt="Capa Jogos Vorazes" 
+                         class="capa-filme"
+                         onerror="this.src='https://placehold.co/156x224/9a3412/ffffff?text=Jogos+Vorazes'">
+                    <div class="filme-info">
+                        <h4>Jogos Vorazes</h4>
+                        <span class="filme-meta">Filme • 2012</span>
+                        <span class="tag-cor">Análoga</span>
+                    </div>
+                </div>
+
+                <div class="filme-card">
+                    <img src="https://m.media-amazon.com/images/M/MV5BNDdmZGYwOWEtN2FkZC00Y2ExLWJkY2UtNzFlODVlNzc3MGIzXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" 
+                         alt="Capa The 100" 
+                         class="capa-filme"
+                         onerror="this.src='https://placehold.co/156x224/334155/ffffff?text=The+100'">
+                    <div class="filme-info">
+                        <h4>The 100</h4>
+                        <span class="filme-meta">Série • 2014</span>
+                        <span class="tag-cor">Acromática</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================== -->
+    <!-- CASA 3: CURRÍCULO PROFISSIONAL                      -->
+    <!-- =================================================== -->
+    <div id="aba-curriculo" class="page-content">
+        <div class="nav-bar nav-cv">
+            <h2>📄 Currículo</h2>
+            <button class="btn-voltar" onclick="navegarPara('inicio')">⬅ Voltar</button>
+        </div>
+
+        <div class="card-body">
+            <div class="cv-header">
+                <h2>Letícia Souza Leite</h2>
+                <p><strong>Objetivo:</strong> Atuar como jovem aprendiz, aprendendo na prática e contribuindo com a equipe.</p>
+            </div>
+
+            <div class="contact-box">
+                <p><strong>📞 Telefone:</strong> (11) 96708-3421</p>
+                <p><strong>✉️ E-mail:</strong> Leticiasouzaleite12@gmail.com</p>
+                <p><strong>📍 Endereço:</strong> Salto, São Paulo - CEP 13323-601</p>
+            </div>
+
+            <h3>Formação</h3>
+            <p>Ensino Médio (cursando) - Instituto Federal, Salto – SP</p>
+
+            <h3>Experiência</h3>
+            <p>Curso técnico</p>
+
+            <h3>Competências</h3>
+            <ul class="skills-list">
+                <li>Cuidado com crianças e brinquedos</li>
+            </ul>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function navegarPara(idDaAba) {
+        const todasAsAbas = document.querySelectorAll('.page-content');
+        todasAsAbas.forEach(aba => aba.classList.remove('active'));
+        
+        const abaAlvo = document.getElementById(idDaAba);
+        if (abaAlvo) {
+            abaAlvo.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    }
+</script>
+
+</body>
+</html>
